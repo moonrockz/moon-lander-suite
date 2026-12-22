@@ -1,0 +1,21 @@
+---
+type: Product Requirements Document
+title: Predict what a caller receives
+description: Portable outcomes for application developers.
+owner: Moonrockz
+---
+
+# Predict what a caller receives
+
+When migrating an order service, a developer needs to know which settings
+won, whether a command ran once and whether delivery reached each subscriber.
+
+- ML-1. Resolve the same configuration inputs to the same values, sources
+  and diagnostic codes. Render only the properties selected for logging.
+- ML-2. Route typed requests without runtime lookup. Let the caller distinguish
+  rejection from handler failure and know which subscribers failed.
+- ML-3. Preserve message order for one actor. Follow an accepted order through
+  a correlated shipment to its saved checkpoint.
+
+The [portable rules](contracts.md) and executable examples narrow each claim.
+Passing one example does not qualify an entire platform.

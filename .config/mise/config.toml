@@ -1,0 +1,28 @@
+[tools."github:moonrockz/mission-control"]
+version = "insiders-3"
+version_prefix = ""
+
+[tool_alias]
+mission-control-tools = "github:moonrockz/mission-control"
+
+[tools.mission-control-tools]
+version = "0.6.0"
+version_prefix = "tools-v"
+
+[tools.mission-control-tools.platforms]
+linux-x64 = { asset_pattern = "mission-control-tools-linux-x64.tar.gz" }
+linux-arm64 = { asset_pattern = "mission-control-tools-linux-arm64.tar.gz" }
+macos-arm64 = { asset_pattern = "mission-control-tools-darwin-arm64.tar.gz" }
+macos-x64 = { asset_pattern = "mission-control-tools-darwin-x64.tar.gz" }
+windows-x64 = { asset_pattern = "mission-control-tools-windows-x64.zip" }
+
+[tasks.check]
+description = "Check the knowledge bundle, dictionary, workflow, factory and portable inventory"
+run = [
+  "mission-control-tools factory check --bundle",
+  "mission-control kb validate kb --use product --strict",
+  "mission-control dictionary audit kb",
+  "python3 conformance/check.py",
+  "python3 -m unittest discover -s conformance",
+  "sh scripts/check-workflow.sh",
+]

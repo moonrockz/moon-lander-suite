@@ -1,0 +1,53 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://moonrockz.github.io/moon-lander#actor> a skos:Concept ;
+    skos:definition "A scoped message consumer that processes its mailbox serially and owns its state."@en ;
+    skos:prefLabel "Actor"@en .
+
+<https://moonrockz.github.io/moon-lander#binding> a skos:Concept ;
+    skos:definition "An implementation-specific adapter that executes a shared case through the public API and records its result."@en ;
+    skos:prefLabel "Binding"@en .
+
+<https://moonrockz.github.io/moon-lander#caller-cancellation> a skos:Concept ;
+    skos:definition "A request by the caller to stop outstanding work. It terminates the enclosing operation."@en ;
+    skos:prefLabel "Caller cancellation"@en .
+
+<https://moonrockz.github.io/moon-lander#checkpoint> a skos:Concept ;
+    skos:definition "A saved position from which a projection can resume consuming events."@en ;
+    skos:prefLabel "Checkpoint"@en .
+
+<https://moonrockz.github.io/moon-lander#configuration-snapshot> a skos:Concept ;
+    skos:definition "The resolved settings and their origins captured for a single load."@en ;
+    skos:prefLabel "Configuration snapshot"@en .
+
+<https://moonrockz.github.io/moon-lander#deadline> a skos:Concept ;
+    skos:definition "The point at which the time budget for the wrapped operation expires."@en ;
+    skos:prefLabel "Deadline"@en .
+
+<https://moonrockz.github.io/moon-lander#kit> a skos:Concept ;
+    skos:definition "The exact set of shared feature files and the sorted required case IDs at one suite revision."@en ;
+    skos:prefLabel "Kit"@en .
+
+<https://moonrockz.github.io/moon-lander#mediator> a skos:Concept ;
+    skos:definition "A typed, in-process dispatch mechanism that connects requests to a sender and events to a topic."@en ;
+    skos:prefLabel "Mediator"@en .
+
+<https://moonrockz.github.io/moon-lander#middleware> a skos:Concept ;
+    skos:definition "A step surrounding one request or an entire publication. It can continue, transform or stop the call."@en ;
+    skos:prefLabel "Middleware"@en .
+
+<https://moonrockz.github.io/moon-lander#publish-failure> a skos:Concept ;
+    skos:definition "The combined outcome identifying every failed subscriber by one-based registration position."@en ;
+    skos:prefLabel "Publish failure"@en .
+
+<https://moonrockz.github.io/moon-lander#sender> a skos:Concept ;
+    skos:definition "A typed destination for one request and its reply, bound to one handler before dispatch."@en ;
+    skos:prefLabel "Sender"@en .
+
+<https://moonrockz.github.io/moon-lander#shared-case> a skos:Concept ;
+    skos:definition "A portable example with one stable case ID and assertions over behavior visible to a caller."@en ;
+    skos:prefLabel "Shared case"@en .
+
+<https://moonrockz.github.io/moon-lander#topic> a skos:Concept ;
+    skos:definition "A typed destination that publishes one event to one or more registered handlers."@en ;
+    skos:prefLabel "Topic"@en .

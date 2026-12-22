@@ -1,0 +1,52 @@
+workflow: shared-contract
+title: Verify a shared behavior
+description: Trace product intent through independent language bindings and owner review.
+initial: intent
+stages:
+  - id: intent
+    label: Describe the observable outcome
+    produces:
+      - kind: https://moonrockz.github.io/standards/mission-control/artifacts#prd
+  - id: contract
+    label: Specify a portable example
+    requires:
+      - kind: https://moonrockz.github.io/standards/mission-control/artifacts#prd
+    produces:
+      - kind: shared-kit
+  - id: compare
+    label: Run both bindings against the same kit
+    requires:
+      - kind: shared-kit
+      - kind: moonbit-report
+      - kind: scala-report
+    produces:
+      - kind: paired-result
+  - id: decide
+    label: Review target coverage and gaps
+    requires:
+      - kind: paired-result
+    produces:
+      - kind: owner-approval
+transitions:
+  - from: intent
+    to: contract
+  - from: contract
+    to: compare
+  - from: compare
+    to: decide
+tests:
+  - name: A single implementation cannot establish parity
+    stage: compare
+    facts:
+      - kind: shared-kit
+      - kind: moonbit-report
+    expect:
+      requires:
+        scala-report: missing
+  - name: Passing examples cannot authorize a merge
+    stage: decide
+    facts:
+      - kind: paired-result
+    expect:
+      produces:
+        owner-approval: missing
