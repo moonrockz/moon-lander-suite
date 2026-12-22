@@ -11,14 +11,24 @@ class SuiteTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.feature = self.root / 'demo.feature'
-        self.feature.write_text('@case.a\nScenario: A\n@case.b\nScenario: B\n')
+        self.feature.write_text('Feature: Demo\n@case.a\nScenario: A\n@case.b\nScenario: B\n')
         (self.root / 'required.txt').write_text('@case.a\n@case.b\n')
         self.kit = read_kit(self.root)
         self.pin = lock(self.kit, 'a' * 40)
 
     def test_misplaced_ids(self):
-        self.feature.write_text('@case.a @case.b\nScenario: A\nScenario: B\n')
+        self.feature.write_text('Feature: Demo\n@case.a @case.b\nScenario: A\nScenario: B\n')
         with self.assertRaisesRegex(ValueError, 'one case ID'):
+            read_kit(self.root)
+
+    def test_unsupported_scenarios(self):
+        text = self.feature.read_text()
+        for extra in ['Example:', 'Scenario Outline:', 'Scenario Template:', 'Scenario:']:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.feature.write_text(text + extra + ' Extra\n')
+                read_kit(self.root)
+        self.feature.write_text('@case.a\nFeature: Demo\nScenario: A\n@case.b\nScenario: B\n')
+        with self.assertRaises(ValueError):
             read_kit(self.root)
 
     def test_inventory(self):

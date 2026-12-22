@@ -23,16 +23,25 @@ def read_kit(folder):
             continue
         pending = []
         count = 0
+        feature = False
         for line in data.decode('utf-8').splitlines():
             line = line.strip()
-            if line.startswith('@'):
+            if not line or line.startswith('#'):
+                continue
+            if line.startswith('Feature:') and not feature:
+                feature = True
+            elif line.startswith('@') and (feature or '@case.' not in line):
                 pending.extend(t for t in line.split() if t.startswith('@case.'))
-            elif line.startswith('Scenario:'):
+            elif line.startswith('Scenario:') and feature and line[9:].strip():
                 if len(pending) != 1 or not re.fullmatch(r'@case\.[a-z0-9.-]+', pending[0]):
                     raise ValueError(f'{path.name}: expected one case ID for {line}')
                 declared.extend(pending)
                 pending.clear()
                 count += 1
+            elif pending or not count or not line.startswith(
+                ('Given ', 'When ', 'Then ', 'And ', 'But ', '|')
+            ):
+                raise ValueError(f'{path.name}: unsupported portable syntax {line}')
         if pending or not count:
             raise ValueError(f'{path.name}: missing scenario')
     required = files.get('required.txt', b'').decode('utf-8').splitlines()
@@ -69,7 +78,7 @@ def main():
     files = read_kit(KIT)
     if args.lock or args.moonbit or args.scala:
         def git(*args):
-            return subprocess.check_output(['git', *args], cwd=ROOT)
+            return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=ROOT)
         revision = git('rev-parse', 'HEAD').decode().strip()
         names = git('ls-tree', '--name-only', revision + ':conformance/kit').decode().splitlines()
         if sorted(files) != names or any(

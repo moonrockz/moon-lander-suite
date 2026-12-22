@@ -12,3 +12,4 @@ title: Moon-Lander
 * [Moon-Lander for Scala](products/scala.md) - Scala 3 and Kyo framework with public TCKs and a Cucumber binding.
 * [Product intent](intent.md) - Portable outcomes for application developers.
 * [Portable contracts](contracts.md) - Observable requirements shared by both bindings.
+* [Compare mediator exits](qualify-mediator-parity.md) - Distinguish a subscriber timeout from a cancelled publication.
