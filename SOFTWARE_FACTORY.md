@@ -31,3 +31,16 @@ dictionary. Keep the binding platforms and unresolved differences in the PR.
 4. **Decide.** Obtain owner approval before merging. Land suite changes first,
    then the reference binding, then the consumer. Re-pin and re-run dependent
    checks whenever squash or rebase changes a referenced revision.
+
+## Intent and traceability
+
+Use `mission-control intent adopt` with the OpenSpec source workspace to
+capture the agreed purpose and scope. Check the generated link with
+`mission-control intent status --check`. Keep the portable product intent and
+change name when a local worktree link cannot resolve on another machine.
+Do not publish personal workspace identifiers or claim live synchronization
+from a snapshot.
+
+The kit accepts English Feature and Scenario declarations with ordinary
+steps and tables. Express each example as its own tagged scenario. Outlines,
+aliases, backgrounds and feature-level case IDs are outside this subset.
