@@ -23,3 +23,23 @@ identifies the example for a human, and the stable tag identifies it across runs
 Each binding must pass the same scenario expectations. Compare exact case IDs,
 scenario names and successful outcomes. Exclude elapsed time, language-specific
 error representations and VM details unless an example explicitly requires them.
+
+## ML-2 — Mediator exits
+
+A handler has a typed signature fixed at composition time. The common route
+must work without reflection, dynamic proxies or classpath scanning.
+Compile-time generation and directly composed values can both meet this rule.
+
+| Shared case suffix | Contract |
+| --- | --- |
+| nested | The first attached layer enters first and exits last. Context reaches both layers and the handler unchanged. |
+| immediate | One topic middleware receives one complete aggregate after every delivery. Its display text excludes event and cause values. Middleware may recover. |
+| local-limit | Expiration inside a subscriber keeps its limit and position. The next subscriber still receives the event. |
+| call-limit | The enclosing deadline stops work and returns the original limit. |
+| cancel-send | Interrupt a waiting handler. Its cleanup and the enclosing cleanup each run once. |
+| cancel-publish | A prior failure cannot hide cancellation. Stop the active subscriber and leave later subscribers unstarted. |
+
+The last three traces exclude success-only hooks. A binding must observe entry
+before cancelling. A timeout ends a deliberately blocked operation. Measure the
+reported budget, never scheduler speed. These examples do not specify a particular
+runtime driver, host suspension mechanism or scheduling implementation.
