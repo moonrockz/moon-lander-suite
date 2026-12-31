@@ -24,6 +24,22 @@
     skos:definition "The point at which the time budget for the wrapped operation expires."@en ;
     skos:prefLabel "Deadline"@en .
 
+<https://moonrockz.github.io/moon-lander#host> a skos:Concept ;
+    skos:definition "The application boundary that prepares one run, coordinates hosted services around a command and returns the host outcome."@en ;
+    skos:prefLabel "Host"@en .
+
+<https://moonrockz.github.io/moon-lander#host-lifetime> a skos:Concept ;
+    skos:definition "The events, stop requests and first stop reason shared within one run of a host."@en ;
+    skos:prefLabel "Host lifetime"@en .
+
+<https://moonrockz.github.io/moon-lander#host-outcome> a skos:Concept ;
+    skos:definition "The result returned to the caller after a run, including the first stop reason, any failures in observation order and the exit code."@en ;
+    skos:prefLabel "Host outcome"@en .
+
+<https://moonrockz.github.io/moon-lander#hosted-service> a skos:Concept ;
+    skos:definition "A named participant with optional hooks in the startup and shutdown passes of a host."@en ;
+    skos:prefLabel "Hosted service"@en .
+
 <https://moonrockz.github.io/moon-lander#kit> a skos:Concept ;
     skos:definition "The exact set of shared feature files and the sorted required case IDs at one suite revision."@en ;
     skos:prefLabel "Kit"@en .

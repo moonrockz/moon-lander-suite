@@ -16,6 +16,9 @@ won, whether a command ran once and whether delivery reached each subscriber.
   rejection from handler failure and know which subscribers failed.
 - ML-3. Preserve message order for one actor. Follow an accepted order through
   a correlated shipment to its saved checkpoint.
+- ML-4. [Host an application](hosting.md) so the command sees ready services,
+  partial startup releases only acquired resources and the caller can tell
+  why the run ended even if cleanup also failed.
 
 The [portable rules](contracts.md) and executable examples narrow each claim.
 Passing one example does not qualify an entire platform.
