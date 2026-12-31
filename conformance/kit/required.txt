@@ -18,6 +18,14 @@
 @case.config.space
 @case.diagnostics.invalid
 @case.diagnostics.namespace
+@case.host.failures
+@case.host.late
+@case.host.lifecycle
+@case.host.partial
+@case.host.prepare
+@case.host.registration
+@case.host.request
+@case.host.reuse
 @case.j2.call-limit
 @case.j2.cancel-publish
 @case.j2.cancel-send

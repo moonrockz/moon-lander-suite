@@ -1,20 +1,22 @@
 ---
 type: Product Suite
 title: Moon-Lander Suite
-description: Common contracts for the MoonBit and Scala frameworks.
+description: Shared requirements for Moon-Lander applications.
 owner: Moonrockz
-products: [/products/moonbit.md, /products/scala.md]
+products: [/products/moonbit.md, /products/scala.md, /products/blood.md]
 ---
 
 # Moon-Lander Suite
 
-Common contracts for the MoonBit and Scala frameworks.
+Shared requirements for Moon-Lander applications.
 
 ## Charter
 
-An application developer should be able to move a delivery rule between
-[MoonBit](products/moonbit.md) and [Scala](products/scala.md) and predict what
-a caller observes. The two projects release independently. Shared terms,
+An application developer should be able to move an application between
+[MoonBit](products/moonbit.md), [Scala](products/scala.md) and
+[Blood](products/blood.md) and predict what a caller observes. The
+[host](hosting.md) is the foundation for a run. The projects release
+independently. Shared terms,
 portable requirements and examples change here first. A binding supplies
 evidence for a specific runtime and declares any remaining differences.
 

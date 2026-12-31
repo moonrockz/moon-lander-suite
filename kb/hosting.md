@@ -1,0 +1,103 @@
+---
+type: Engineering Requirements Document
+title: Host an application
+description: The lifecycle shared by command and service applications.
+owner: Moonrockz
+---
+
+# Host an application
+
+The host owns one run of an application. A command does the work. A hosted
+service participates in startup or shutdown, for example to open a store or
+flush a log. Applications can use a host without a mediator, actor or server.
+A short command and a long-running worker share the same lifecycle.
+
+Consider a command that writes orders to a store and records an audit summary.
+Register the store before the audit service. If both start, the audit service
+can flush while the store is still open. If audit startup fails, the command
+must never write an order, and the store must still close. The caller needs
+to know both why the run ended and whether closing the store succeeded.
+
+## ML-4a — Compose and prepare
+
+1. Compose a reusable plan with a command and zero or more named hosted
+   services. Building the plan runs no application code. Reject duplicate
+   service names without changing the plan. Compare names without regard
+   to case and retain the registered spelling for reports.
+2. For a CLI, parse arguments before reading configuration. Help returns 0
+   and invalid usage returns 2. Neither path constructs services, raises
+   lifetime events or invokes the command.
+3. Resolve one configuration snapshot for the run. Construct the application's
+   typed services once from the final settings. A configuration error returns
+   2 and a factory failure returns 1. Neither enters the lifecycle.
+4. Give hooks, lifetime observers and the command the same services and host
+   lifetime. Changes made by the command must be visible during shutdown.
+   Each invocation starts with fresh stop state, subscriptions, eligibility
+   and failures, even when reusing a plan after a failed run.
+
+A binding can supply the prepared services directly or combine preparation
+steps in a single factory. The contract concerns their order and effects.
+The application chooses how to construct its dependencies.
+
+## ML-4b — Run the lifecycle
+
+Each row completes before the next begins. A pass visits every eligible
+service with that hook. All six hooks are optional.
+
+| Stage | Order and effect |
+| --- | --- |
+| Starting, Start, Started | Run each pass in registration order. |
+| Started event | Announce readiness once after successful startup. |
+| Command | Invoke once if no stop has been requested. |
+| Stopping event | Make the first stop reason available before cleanup. |
+| Stopping, Stop, Stopped | Run each pass in reverse registration order for services eligible for cleanup. |
+| Stopped event | Announce the end once after the last cleanup attempt. |
+
+A service becomes eligible when its Start hook returns successfully. Without
+a Start hook it becomes eligible at its own turn in Starting, after its
+Starting hook succeeds or is skipped. Eligibility need not form a prefix.
+Failure in Started does not undo successful starts.
+
+A startup failure or stop request prevents later startup hooks and the
+command. Preserve eligibility earned by the current successful hook. Skip
+the Started event if readiness has not been reached. Still raise Stopping
+and Stopped, including when no service is eligible. An observer registered
+after its event runs immediately once. Readiness observers can request a
+stop before command admission.
+
+## ML-4c — Explain the outcome
+
+A stop request is cooperative and idempotent. The first request keeps its
+optional application code. Record the first cause once, whether completion,
+a request, startup failure or command failure. A later stop request or
+cleanup failure cannot replace it. A failed hook or command is still a
+failure if it also requested a stop.
+
+Try every remaining eligible cleanup hook after a failure. Return the
+failures in observation order, identifying the command or the service and
+phase responsible. Report the final exit code separately from the first
+cause. Usage or configuration errors take precedence with 2, then other
+failures with 1, then the application code (0 through 255), otherwise 0.
+The host returns control to its caller. A process adapter owns termination.
+
+## Runtime capabilities
+
+A driver that supports signals records the signal separately. Interrupt
+and terminate take precedence with 130 and 143 respectively, even if the
+first cause was already set. A driver with supervised work must finish
+command and worker cleanup before Stopping. A bounded shutdown uses one
+budget for the whole shutdown and reports exhaustion as a failure. An
+embedded driver can accept an explicit stop without process signals.
+
+These capabilities require separate target evidence. The
+core examples in `conformance/kit/hosting.feature` exercise synchronous
+runs. They do not establish signal handling, deadlines, worker supervision,
+full identifier rules or a specific configuration discovery policy.
+
+## Origins and ownership
+
+The suite owns these portable requirements and example traces. They draw on
+the MoonBit [add-host-lifecycle proposal](https://github.com/moonrockz/moon-lander/blob/2a50739a9cb49a6a52c3d0ee55b454008f9def91/openspec/changes/add-host-lifecycle/proposal.md)
+and Scala [hosting contracts](https://github.com/moonrockz/moon-lander-scala/tree/51986eb286e6cdc4b3e67d409d5b9e4ab494a49d/modules/hosting-tck/src/main/scala/moonrockz/lander/hosting/tck).
+Each binding owns its API, drivers, examples and test evidence. Change the
+portable rule and shared case here before changing a binding's expectations.

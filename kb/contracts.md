@@ -1,7 +1,7 @@
 ---
 type: Engineering Requirements Document
 title: Portable application behavior
-description: Observable requirements shared by both bindings.
+description: Observable requirements across language bindings.
 owner: Moonrockz
 ---
 
@@ -19,6 +19,9 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-2b | Ordered and concurrent publication attempt every subscriber and report all failures in registration order. | messaging.feature, publish and concurrent |
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
 | ML-3b | Retries saturate at their cap. A shipment retains its cause and correlation and the reactor saves progress before stop. | messaging.feature, retry and shipment |
+| ML-4a | [Prepare a host](hosting.md) once per run with isolated state and unique service registrations. | hosting.feature, registration, prepare and reuse |
+| ML-4b | Start and stop in ordered passes around one command. Respect readiness, eligibility and stop requests. | hosting.feature, lifecycle, partial, request and late |
+| ML-4c | Retain the first cause and every failure through shutdown. | hosting.feature, failures |
 
 Each binding must pass the same scenario expectations. Compare exact case IDs,
 scenario names and successful outcomes. Exclude elapsed time, language-specific
