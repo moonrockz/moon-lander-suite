@@ -1,3 +1,4 @@
+@case.background.stop
 @case.binding.collect
 @case.binding.default
 @case.binding.nested
@@ -49,6 +50,13 @@
 @case.j2.schedule
 @case.j2.shipment
 @case.j2.workers
+@case.journal.append
+@case.journal.cancel
+@case.journal.conflict
+@case.journal.dead
+@case.journal.independent
+@case.journal.retry
+@case.journal.stop
 @case.layers.atomic
 @case.layers.exclusions
 @case.layers.expand
@@ -60,6 +68,8 @@
 @case.logging.json
 @case.logging.template
 @case.options.named
+@case.persistence.corrupt
+@case.persistence.reopen
 @case.process.interrupt
 @case.process.logging
 @case.process.settings
