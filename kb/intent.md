@@ -15,7 +15,8 @@ won, whether a command ran once and whether delivery reached each subscriber.
   settings whose keys are known only at runtime. Render only the properties selected for logging.
 - ML-2. Route typed requests without runtime lookup. Let the caller distinguish
   rejection from handler failure and know which subscribers failed.
-- ML-3. Preserve message order for one actor. Follow an accepted order through
+- ML-3. Preserve message order for one actor. Bound queued work, waiting and recovery,
+  and let callers cancel parallel work. Follow an accepted order through
   a correlated shipment to its saved checkpoint.
 - ML-4. [Host an application](hosting.md) so the command sees ready services,
   partial startup releases only acquired resources and the caller can tell
