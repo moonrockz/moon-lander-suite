@@ -4,6 +4,10 @@
     skos:definition "A scoped message consumer that processes its mailbox serially and owns its state."@en ;
     skos:prefLabel "Actor"@en .
 
+<https://moonrockz.github.io/moon-lander#atomic-table> a skos:Concept ;
+    skos:definition "A table the application treats as one setting with a single origin. It replaces an earlier value at its path as a whole."@en ;
+    skos:prefLabel "Atomic table"@en .
+
 <https://moonrockz.github.io/moon-lander#binding> a skos:Concept ;
     skos:definition "An implementation-specific adapter that executes a shared case through the public API and records its result."@en ;
     skos:prefLabel "Binding"@en .
@@ -15,6 +19,10 @@
 <https://moonrockz.github.io/moon-lander#checkpoint> a skos:Concept ;
     skos:definition "A saved position from which a projection can resume consuming events."@en ;
     skos:prefLabel "Checkpoint"@en .
+
+<https://moonrockz.github.io/moon-lander#configuration-layer> a skos:Concept ;
+    skos:definition "A named input applied at one position in the ordered construction of a configuration snapshot."@en ;
+    skos:prefLabel "Configuration layer"@en .
 
 <https://moonrockz.github.io/moon-lander#configuration-snapshot> a skos:Concept ;
     skos:definition "The resolved settings and their origins captured for a single load."@en ;

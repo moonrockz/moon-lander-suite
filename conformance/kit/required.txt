@@ -43,6 +43,12 @@
 @case.j2.schedule
 @case.j2.shipment
 @case.j2.workers
+@case.layers.atomic
+@case.layers.exclusions
+@case.layers.expand
+@case.layers.keys
+@case.layers.order
+@case.layers.root
 @case.logging.context
 @case.logging.template
 @case.profiles.disable

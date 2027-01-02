@@ -11,7 +11,8 @@ When migrating an order service, a developer needs to know which settings
 won, whether a command ran once and whether delivery reached each subscriber.
 
 - ML-1. Resolve the same configuration inputs to the same values, sources
-  and diagnostic codes. Render only the properties selected for logging.
+  and diagnostic codes. Let applications choose their input order and inspect
+  settings whose keys are known only at runtime. Render only the properties selected for logging.
 - ML-2. Route typed requests without runtime lookup. Let the caller distinguish
   rejection from handler failure and know which subscribers failed.
 - ML-3. Preserve message order for one actor. Follow an accepted order through
