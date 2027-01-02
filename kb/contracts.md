@@ -25,6 +25,7 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-4c | Retain the first cause and every failure through shutdown. | hosting.feature, failures |
 | ML-4d | [Own dependencies](hosting.md#ml-4d--own-dependencies) for a run, operation or worker and report acquisition, work and release failures. | services.feature |
 | ML-4e | [Supervise work](hosting.md#ml-4e--supervise-work) and apply one shutdown budget to the whole run after a stop. | supervision.feature |
+| ML-4f | [Handle process signals](hosting.md#ml-4f--handle-process-signals), retain failures and apply the configured shutdown budget. | process.feature |
 
 Each binding must pass the same scenario expectations. Compare exact case IDs,
 scenario names and successful outcomes. Exclude elapsed time, language-specific

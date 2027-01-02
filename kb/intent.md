@@ -21,7 +21,9 @@ won, whether a command ran once and whether delivery reached each subscriber.
   partial startup releases only acquired resources and the caller can tell
   why the run ended even if cleanup also failed. Bind dependencies to the run, operation or
   worker that owns them and release them when its work ends. Stop supervised
-  work together and report when shutdown exceeds its budget.
+  work together and report when shutdown exceeds its budget. On interrupt or
+  termination, let operators see the signal, the original cause and any
+  failures without losing the process exit status.
 
 The [portable rules](contracts.md) and executable examples narrow each claim.
 Passing one example does not qualify an entire platform.

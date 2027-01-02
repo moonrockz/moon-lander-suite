@@ -125,14 +125,28 @@ and attempt all remaining eligible hooks. Preserve earlier failures and
 the first cause. Always join work before returning, even if uncooperative
 code delays return beyond the deadline.
 
+## ML-4f — Handle process signals
+
+An application can opt in to a process driver. Validate the configured
+shutdown budget before starting work. An invalid budget is a configuration
+error. A valid budget applies once across the shutdown described in ML-4e.
+
+Observe interrupts and termination requests before admitting work. The first
+observed signal requests cooperative shutdown. Record it separately even
+if shutdown is already in progress. Later signals cannot replace it or
+restart the budget. Keep the original stop cause and all failures. Return
+130 for interrupt or 143 for termination in preference to the normal host
+status, including a failure status. With no signal use the host status.
+Release the signal watcher on every return path.
+
+When lifecycle logging is enabled, make the phase, first cause, signal if
+present, final code and failure stages available as structured properties.
+Keep the portable scenarios independent of the operating system. A binding
+claiming native signal support must additionally exercise real processes.
+
 ## Runtime capabilities
 
-A driver that supports signals records the signal separately. Interrupt
-and terminate take precedence with 130 and 143 respectively, even if the
-first cause was already set. A driver with supervised work must finish
-command and worker cleanup before Stopping. A bounded shutdown uses one
-budget for the whole shutdown and reports exhaustion as a failure. An
-embedded driver can accept an explicit stop without process signals.
+An embedded driver can accept an explicit stop without process signals.
 
 These capabilities require separate target evidence. The
 core examples in `conformance/kit/hosting.feature` exercise synchronous
