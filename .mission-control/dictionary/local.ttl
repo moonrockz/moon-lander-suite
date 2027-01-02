@@ -32,9 +32,21 @@
     skos:definition "The resolved settings and their origins captured for a single load."@en ;
     skos:prefLabel "Configuration snapshot"@en .
 
+<https://moonrockz.github.io/moon-lander#consumer-lag> a skos:Concept ;
+    skos:definition "The count of committed events in a stream after a particular consumer’s checkpoint."@en ;
+    skos:prefLabel "Consumer lag"@en .
+
+<https://moonrockz.github.io/moon-lander#dead-letter> a skos:Concept ;
+    skos:definition "A record of an event a consumer could not process, saved when that consumer advances past the event."@en ;
+    skos:prefLabel "Dead letter"@en .
+
 <https://moonrockz.github.io/moon-lander#deadline> a skos:Concept ;
     skos:definition "The point at which the time budget for the wrapped operation expires."@en ;
     skos:prefLabel "Deadline"@en .
+
+<https://moonrockz.github.io/moon-lander#event-stream> a skos:Concept ;
+    skos:definition "An ordered collection of committed events with stable identifiers unique within the stream."@en ;
+    skos:prefLabel "Event stream"@en .
 
 <https://moonrockz.github.io/moon-lander#host> a skos:Concept ;
     skos:definition "The application boundary that prepares one run, coordinates hosted services around a command and returns the host outcome."@en ;
@@ -79,6 +91,10 @@
 <https://moonrockz.github.io/moon-lander#process-signal> a skos:Concept ;
     skos:definition "An operating system notification delivered to an application process, such as an interrupt or a termination request."@en ;
     skos:prefLabel "Process signal"@en .
+
+<https://moonrockz.github.io/moon-lander#projection> a skos:Concept ;
+    skos:definition "Consumer state computed from an ordered sequence of events and saved with its checkpoint."@en ;
+    skos:prefLabel "Projection"@en .
 
 <https://moonrockz.github.io/moon-lander#publish-failure> a skos:Concept ;
     skos:definition "The combined outcome identifying every failed subscriber by one-based registration position."@en ;

@@ -19,7 +19,9 @@ won, whether a command ran once and whether delivery reached each subscriber.
   rejection from handler failure and know which subscribers failed.
 - ML-3. Preserve message order for one actor. Bound queued work, waiting and recovery,
   and let callers cancel parallel work. Follow an accepted order through
-  a correlated shipment to its saved checkpoint.
+  a correlated shipment to its saved checkpoint. Recover each consumer's
+  committed state after interruption, inspect failed events and stop processing
+  without admitting new work after cancellation.
 - ML-4. [Host an application](hosting.md) so the command sees ready services,
   partial startup releases only acquired resources and the caller can tell
   why the run ended even if cleanup also failed. Bind dependencies to the run, operation or

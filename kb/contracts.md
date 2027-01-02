@@ -25,6 +25,7 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
 | ML-3b | Retries saturate at their cap. A shipment retains its cause and correlation and the reactor saves progress before stop. | messaging.feature, retry and shipment |
 | ML-3c | Bound mailbox admission, ask deadlines, worker restarts and retries. Join cancelled gathers. | resilience.feature |
+| ML-3d | Recover ordered projections independently, bound retries and account for every skipped event. | recovery.feature |
 | ML-4a | [Prepare a host](hosting.md) once per run with isolated state and unique service registrations. | hosting.feature, registration, prepare and reuse |
 | ML-4b | Start and stop in ordered passes around one command. Respect readiness, eligibility and stop requests. | hosting.feature, lifecycle, partial, request and late |
 | ML-4c | Retain the first cause and every failure through shutdown. | hosting.feature, failures |
@@ -173,3 +174,32 @@ and validate a candidate before replacing the current revision. Failure
 leaves the current revision intact and sends no change notification.
 Publish successful replacements atomically and notify after publication.
 Readers already holding a snapshot continue to observe its original values.
+
+## ML-3d — Durable event processing
+
+Append a record with a stable ID to a named stream. Assign positive, increasing
+positions and return records in order after the requested position. Repeating
+an identical append returns its original position. Reject reuse of an ID in
+the same stream with a different payload or correlation. A different stream
+may reuse the ID.
+
+Each stream and consumer pair owns a checkpoint and projection state. Start
+at position zero with the supplied initial state. Commit the next position
+and resulting state together or leave both unchanged. A stale writer cannot
+replace newer progress. Reopen at the last committed pair. Treat unreadable
+or malformed stored data as a failure, never as a new store.
+
+Delivery is at least once. A restart can repeat a handler whose result was
+not committed. Use the stream and event ID to deduplicate external effects
+that cannot participate in the commit. Preserve event identity and correlation
+across retries. Report the attempted position, attempt number, retry delays
+and remaining lag without including the payload.
+
+Retry only transient failures. Limit retries per delivery, cap delays and
+honor cancellation during waits. On permanent failure or exhaustion, stop
+without advancing by default. If explicitly configured to continue, save a
+dead letter identifying the original event, consumer, reason and attempt
+count together with the checkpoint. Retain the previous projection state.
+A failed commit cannot silently skip a record. A supervised consumer waits
+at the tail, handles new records and joins on shutdown. After observing
+cancellation it admits no further deliveries.
