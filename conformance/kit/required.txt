@@ -1,4 +1,6 @@
+@case.binding.collect
 @case.binding.default
+@case.binding.nested
 @case.binding.null-base
 @case.binding.null-missing
 @case.binding.record
@@ -21,6 +23,7 @@
 @case.delivery.full
 @case.diagnostics.invalid
 @case.diagnostics.namespace
+@case.formats.mixed
 @case.host.failures
 @case.host.late
 @case.host.lifecycle
@@ -56,6 +59,7 @@
 @case.logging.context
 @case.logging.json
 @case.logging.template
+@case.options.named
 @case.process.interrupt
 @case.process.logging
 @case.process.settings
@@ -66,12 +70,16 @@
 @case.profiles.malformed
 @case.profiles.mask
 @case.profiles.trim
+@case.reload.commit
 @case.resilience.deadline
 @case.resilience.full
 @case.resilience.gather
 @case.resilience.restart
 @case.resilience.retry
 @case.rotation.size
+@case.secrets.invalid
+@case.secrets.ordinary
+@case.secrets.replace
 @case.services.cleanup
 @case.services.partial
 @case.services.scopes
