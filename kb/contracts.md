@@ -16,6 +16,7 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-1b | Profile selection respects explicit roots. Time limits preserve units and reject invalid sequences. | profiles.feature, time_limits.feature |
 | ML-1c | Diagnostics retain codes. Structured logs resolve properties and template holes consistently. | observability.feature |
 | ML-1d | Merge caller-ordered inputs and expose unknown keys with their winning sources. | layers.feature |
+| ML-1e | Filter by category, preserve structured records and account for log delivery, shutdown and retention. | log_delivery.feature |
 | ML-2a | A sender has one typed handler. A rejection bypasses it. Context and transformed replies reach the caller. | messaging.feature, reply and reject |
 | ML-2b | Ordered and concurrent publication attempt every subscriber and report all failures in registration order. | messaging.feature, publish and concurrent |
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
@@ -52,6 +53,29 @@ A caller can enumerate the immediate literal keys of a merged table, descend
 into nested tables and read each winning leaf with its source. A dot in a
 key stays part of the key. An explicit empty table is distinguishable from
 a missing setting. The examples compare sets of keys independently of order.
+
+## ML-1e — Log delivery
+
+Select the longest matching category override before rendering. Match the
+category itself or a descendant separated by a dot. Fall back to the configured
+minimum. Text and JSON Lines each produce one physical line per event.
+JSON preserves the rendered message, template and ordered context and bound
+properties, including duplicate names and typed values.
+
+A bounded session has one writer. Its capacity counts waiting events.
+When full, either wait for space or report refusal to the caller immediately.
+Never silently replace a queued event. Attempt accepted events in order.
+A failed write leaves later events eligible. Bound failure reporting by
+retaining counts and the first write failure. Report flush failure separately.
+
+Keep admission open through host shutdown hooks. On return, close admission,
+drain accepted events and flush once before returning the host outcome and
+delivery report. Preserve both application and logging failures.
+
+For size-based log rotation, count encoded bytes including the line ending.
+Roll a nonempty file before a record would exceed its limit. Exact fits stay
+in place. An oversized record occupies a file by itself. Retain the configured
+number of newest archives in addition to the active file.
 
 ## ML-2 — Mediator exits
 

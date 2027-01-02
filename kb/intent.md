@@ -13,6 +13,7 @@ won, whether a command ran once and whether delivery reached each subscriber.
 - ML-1. Resolve the same configuration inputs to the same values, sources
   and diagnostic codes. Let applications choose their input order and inspect
   settings whose keys are known only at runtime. Render only the properties selected for logging.
+  Filter by category and account for accepted events through host shutdown.
 - ML-2. Route typed requests without runtime lookup. Let the caller distinguish
   rejection from handler failure and know which subscribers failed.
 - ML-3. Preserve message order for one actor. Bound queued work, waiting and recovery,
