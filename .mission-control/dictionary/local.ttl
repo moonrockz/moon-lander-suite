@@ -56,6 +56,14 @@
     skos:definition "The exact set of shared feature files and the sorted required case IDs at one suite revision."@en ;
     skos:prefLabel "Kit"@en .
 
+<https://moonrockz.github.io/moon-lander#log-rotation> a skos:Concept ;
+    skos:definition "Moving the active log to an archive before starting a new file, with a limit on retained archives."@en ;
+    skos:prefLabel "Log rotation"@en .
+
+<https://moonrockz.github.io/moon-lander#log-sink> a skos:Concept ;
+    skos:definition "A destination that receives structured log events and reports delivery or flush failures."@en ;
+    skos:prefLabel "Log sink"@en .
+
 <https://moonrockz.github.io/moon-lander#mediator> a skos:Concept ;
     skos:definition "A typed, in-process dispatch mechanism that connects requests to a sender and events to a topic."@en ;
     skos:prefLabel "Mediator"@en .

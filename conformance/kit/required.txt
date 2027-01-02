@@ -16,6 +16,9 @@
 @case.config.parent-last
 @case.config.scalar
 @case.config.space
+@case.delivery.drain
+@case.delivery.failure
+@case.delivery.full
 @case.diagnostics.invalid
 @case.diagnostics.namespace
 @case.host.failures
@@ -49,7 +52,9 @@
 @case.layers.keys
 @case.layers.order
 @case.layers.root
+@case.logging.category
 @case.logging.context
+@case.logging.json
 @case.logging.template
 @case.process.interrupt
 @case.process.logging
@@ -66,6 +71,7 @@
 @case.resilience.gather
 @case.resilience.restart
 @case.resilience.retry
+@case.rotation.size
 @case.services.cleanup
 @case.services.partial
 @case.services.scopes
