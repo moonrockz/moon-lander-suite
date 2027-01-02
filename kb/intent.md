@@ -20,7 +20,8 @@ won, whether a command ran once and whether delivery reached each subscriber.
 - ML-4. [Host an application](hosting.md) so the command sees ready services,
   partial startup releases only acquired resources and the caller can tell
   why the run ended even if cleanup also failed. Bind dependencies to the run, operation or
-  worker that owns them and release them when its work ends.
+  worker that owns them and release them when its work ends. Stop supervised
+  work together and report when shutdown exceeds its budget.
 
 The [portable rules](contracts.md) and executable examples narrow each claim.
 Passing one example does not qualify an entire platform.
