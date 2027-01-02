@@ -57,6 +57,11 @@
 @case.profiles.malformed
 @case.profiles.mask
 @case.profiles.trim
+@case.services.cleanup
+@case.services.partial
+@case.services.scopes
+@case.services.substitute
+@case.services.workers
 @case.time-limits.abbreviation
 @case.time-limits.case
 @case.time-limits.compound

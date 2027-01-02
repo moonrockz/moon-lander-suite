@@ -19,7 +19,8 @@ won, whether a command ran once and whether delivery reached each subscriber.
   a correlated shipment to its saved checkpoint.
 - ML-4. [Host an application](hosting.md) so the command sees ready services,
   partial startup releases only acquired resources and the caller can tell
-  why the run ended even if cleanup also failed.
+  why the run ended even if cleanup also failed. Bind dependencies to the run, operation or
+  worker that owns them and release them when its work ends.
 
 The [portable rules](contracts.md) and executable examples narrow each claim.
 Passing one example does not qualify an entire platform.

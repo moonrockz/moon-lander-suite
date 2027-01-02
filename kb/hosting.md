@@ -80,6 +80,32 @@ cause. Usage or configuration errors take precedence with 2, then other
 failures with 1, then the application code (0 through 255), otherwise 0.
 The host returns control to its caller. A process adapter owns termination.
 
+## ML-4d — Own dependencies
+
+The application chooses providers at composition time. A consumer can use
+a substitute with the same contract without changing its code. A service
+lifetime starts on successful acquisition and ends after the owner finishes
+using the dependency. Choose the owner explicitly.
+
+- An application dependency belongs to one run. Operations share that
+  instance, and a new run starts fresh.
+- An operation dependency belongs to one invocation, including its cleanup.
+- A worker dependency belongs to one logical worker across its operations.
+  Its identity is independent of which thread executes the work. Workers
+  may share an application dependency only with safe concurrent access.
+
+A failed acquisition skips the dependent work and has nothing to release.
+Release each successfully acquired dependency exactly once, dependents
+before their dependencies. Finish workers before releasing their shared
+owner. Independent workers have no relative release order. Preserve both
+work and release errors and continue releasing outer dependencies. When
+work observes cancellation and returns, the same cleanup rules apply.
+
+The portable examples specify observable ownership. A binding may support
+parallel execution independently of other bindings. A claim of parallel
+execution needs target evidence of work on multiple threads in addition
+to the logical worker example.
+
 ## Runtime capabilities
 
 A driver that supports signals records the signal separately. Interrupt
