@@ -8,6 +8,10 @@
     skos:definition "A table the application treats as one setting with a single origin. It replaces an earlier value at its path as a whole."@en ;
     skos:prefLabel "Atomic table"@en .
 
+<https://moonrockz.github.io/moon-lander#backpressure> a skos:Concept ;
+    skos:definition "A full mailbox slows senders by making them wait for space or explicitly rejecting an immediate send."@en ;
+    skos:prefLabel "Backpressure"@en .
+
 <https://moonrockz.github.io/moon-lander#binding> a skos:Concept ;
     skos:definition "An implementation-specific adapter that executes a shared case through the public API and records its result."@en ;
     skos:prefLabel "Binding"@en .
@@ -87,3 +91,7 @@
 <https://moonrockz.github.io/moon-lander#topic> a skos:Concept ;
     skos:definition "A typed destination that publishes one event to one or more registered handlers."@en ;
     skos:prefLabel "Topic"@en .
+
+<https://moonrockz.github.io/moon-lander#worker-restart> a skos:Concept ;
+    skos:definition "Recovery that restores an actor's initial state while retaining its address and pending messages."@en ;
+    skos:prefLabel "Worker restart"@en .

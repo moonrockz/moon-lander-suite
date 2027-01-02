@@ -20,6 +20,7 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-2b | Ordered and concurrent publication attempt every subscriber and report all failures in registration order. | messaging.feature, publish and concurrent |
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
 | ML-3b | Retries saturate at their cap. A shipment retains its cause and correlation and the reactor saves progress before stop. | messaging.feature, retry and shipment |
+| ML-3c | Bound mailbox admission, ask deadlines, worker restarts and retries. Join cancelled gathers. | resilience.feature |
 | ML-4a | [Prepare a host](hosting.md) once per run with isolated state and unique service registrations. | hosting.feature, registration, prepare and reuse |
 | ML-4b | Start and stop in ordered passes around one command. Respect readiness, eligibility and stop requests. | hosting.feature, lifecycle, partial, request and late |
 | ML-4c | Retain the first cause and every failure through shutdown. | hosting.feature, failures |
@@ -71,3 +72,31 @@ The last three traces exclude success-only hooks. A binding must observe entry
 before cancelling. A timeout ends a deliberately blocked operation. Measure the
 reported budget, never scheduler speed. These examples do not specify a particular
 runtime driver, host suspension mechanism or scheduling implementation.
+
+## ML-3c — Actor resilience
+
+A bounded mailbox has a positive capacity for queued messages. The message
+being handled occupies no queue slot. Backpressure makes a normal send wait
+for space. An immediate send reports full distinctly from closed. Cancelling
+a waiting sender releases it without adding its pending message.
+
+One ask deadline covers admission and the reply. An unaccepted message
+expires without delivery. After acceptance, timeout abandons only this reply.
+The actor can finish the work and later asks receive their own replies.
+Caller cancellation takes precedence over timeout.
+
+A worker restart responds to an explicit recovery request. Spend one delay
+from that worker's finite schedule, restore its initial state, report the
+restart at the same address and resume pending messages in order. Never
+replay the triggering message. Its caller can distinguish recovery from
+exhaustion. Without a remaining delay, close that mailbox and report the
+limit as the terminal reason. Normal stops never restart.
+
+Retry a caller-selected operation separately. Attempt one runs immediately.
+Only a retryable error with a remaining delay permits another attempt.
+Return the first success or the final error. Cancellation interrupts backoff
+and prevents further attempts.
+
+A cancellable gather preserves input order on success. Once cancellation
+is observed, skip unstarted branches and join active branches through
+cleanup before reporting cancellation. Discard partial results.
