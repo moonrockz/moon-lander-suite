@@ -15,6 +15,7 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-1a | Explicit settings override defaults. Binding preserves the winning source and reports invalid paths. | configuration.feature, binding.feature |
 | ML-1b | Profile selection respects explicit roots. Time limits preserve units and reject invalid sequences. | profiles.feature, time_limits.feature |
 | ML-1c | Diagnostics retain codes. Structured logs resolve properties and template holes consistently. | observability.feature |
+| ML-1d | Merge caller-ordered inputs and expose unknown keys with their winning sources. | layers.feature |
 | ML-2a | A sender has one typed handler. A rejection bypasses it. Context and transformed replies reach the caller. | messaging.feature, reply and reject |
 | ML-2b | Ordered and concurrent publication attempt every subscriber and report all failures in registration order. | messaging.feature, publish and concurrent |
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
@@ -26,6 +27,27 @@ identifies the example for a human, and the stable tag identifies it across runs
 Each binding must pass the same scenario expectations. Compare exact case IDs,
 scenario names and successful outcomes. Exclude elapsed time, language-specific
 error representations and VM details unless an example explicitly requires them.
+
+## ML-1d — Configuration layers
+
+An application may supply configuration layers in order, including decoded
+documents, captured variables and command-line settings. Each document has
+a table at its root. Report a malformed root with its source, without its
+value. File discovery and format-specific parsing belong to the caller
+when it supplies a decoded document.
+
+Later settings win. Ordinary tables merge by key. Lists and atomic tables
+replace the entire earlier value. The caller identifies atomic tables on
+input, before merging. A later ordinary table can replace an atomic table
+without inheriting any of its fields. Only the whole atomic value has an
+origin. An application can exclude complete environment variable names or
+prefixes before interpretation. Compare them without ASCII case distinctions.
+Excluding one name leaves its descendants eligible.
+
+A caller can enumerate the immediate literal keys of a merged table, descend
+into nested tables and read each winning leaf with its source. A dot in a
+key stays part of the key. An explicit empty table is distinguishable from
+a missing setting. The examples compare sets of keys independently of order.
 
 ## ML-2 — Mediator exits
 
