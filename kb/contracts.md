@@ -17,6 +17,9 @@ identifies the example for a human, and the stable tag identifies it across runs
 | ML-1c | Diagnostics retain codes. Structured logs resolve properties and template holes consistently. | observability.feature |
 | ML-1d | Merge caller-ordered inputs and expose unknown keys with their winning sources. | layers.feature |
 | ML-1e | Filter by category, preserve structured records and account for log delivery, shutdown and retention. | log_delivery.feature |
+| ML-1f | Bind structured settings across ordered sources and report invalid fields together. | options.feature |
+| ML-1g | Preserve ordinary keys and resolve marked secrets explicitly. | options.feature |
+| ML-1h | Select named options and publish only validated replacements. | options.feature |
 | ML-2a | A sender has one typed handler. A rejection bypasses it. Context and transformed replies reach the caller. | messaging.feature, reply and reject |
 | ML-2b | Ordered and concurrent publication attempt every subscriber and report all failures in registration order. | messaging.feature, publish and concurrent |
 | ML-3a | A counter observes earlier additions. Lifecycle identity, gather order, capped delays and round robin are observable. | messaging.feature, counter through workers |
@@ -124,3 +127,49 @@ and prevents further attempts.
 A cancellable gather preserves input order on success. Once cancellation
 is observed, skip unstarted branches and join active branches through
 cleanup before reporting cancellation. Discard partial results.
+
+## ML-1f — Formats and typed binding
+
+An explicit provider decodes a document to a table and identifies its source.
+Apply the same ordered merge to all formats, including caller-supplied layers.
+Bind nested records, optional values, lists and string-keyed maps. Preserve
+literal map keys. Allow unknown keys by default. Strict binding reports
+unexpected fields alongside independent decode failures with their sources.
+Validate the complete candidate before admitting a command.
+
+## ML-1g — Secret references
+
+Use the dollar-prefixed syntax proposed in [Morphir #1231](https://github.com/finos/morphir/issues/1231).
+The proposal is still open upstream. This rule defines the suite contract.
+
+| Single key | Payload |
+| --- | --- |
+| `$env` | Nonempty environment variable name |
+| `$file` | Nonempty file path |
+| `$command` | Nonempty argument list with a nonempty executable name |
+| `$keyring` | Exactly two nonempty strings named `service` and `account` |
+
+In TOML write `password = { "$env" = "DATABASE_PASSWORD" }`. In JSON
+write `{"password":{"$env":"DATABASE_PASSWORD"}}`. In YAML write
+`password: { $env: DATABASE_PASSWORD }`.
+
+Ignore the document root's `$schema` metadata. Reserve every other key
+starting with `$` at every depth, including within lists. Reject unknown
+markers, malformed payloads, mixed tables and a reference at the document
+root before merging, even when a later layer would hide the error. Name
+the source and offending key without printing the payload. Bare `file`,
+`env`, `command` and `keyring` remain ordinary keys. Applications may still
+supply an explicit atomic predicate under ML-1d.
+
+A reference merges as one leaf with a single source. Bind it as an unresolved
+reference. Only an explicit call to an application provider may resolve it.
+Keep resolved text out of snapshots, default display, reports and errors.
+
+## ML-1h — Options and reload
+
+A named lookup selects a specific validated section and rejects absent names.
+Capture one options snapshot for an operation. A reload must parse, bind
+and validate a candidate before replacing the current revision. Failure
+leaves the current revision intact and sends no change notification.
+Publish successful replacements atomically and notify after publication.
+Readers already holding a snapshot continue to observe its original values.
