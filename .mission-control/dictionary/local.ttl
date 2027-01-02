@@ -60,6 +60,10 @@
     skos:definition "A step surrounding one request or an entire publication. It can continue, transform or stop the call."@en ;
     skos:prefLabel "Middleware"@en .
 
+<https://moonrockz.github.io/moon-lander#process-signal> a skos:Concept ;
+    skos:definition "An operating system notification delivered to an application process, such as an interrupt or a termination request."@en ;
+    skos:prefLabel "Process signal"@en .
+
 <https://moonrockz.github.io/moon-lander#publish-failure> a skos:Concept ;
     skos:definition "The combined outcome identifying every failed subscriber by one-based registration position."@en ;
     skos:prefLabel "Publish failure"@en .

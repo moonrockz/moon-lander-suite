@@ -51,6 +51,10 @@
 @case.layers.root
 @case.logging.context
 @case.logging.template
+@case.process.interrupt
+@case.process.logging
+@case.process.settings
+@case.process.terminate
 @case.profiles.disable
 @case.profiles.group
 @case.profiles.invalid
