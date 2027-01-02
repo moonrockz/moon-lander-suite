@@ -76,6 +76,10 @@
     skos:definition "A portable example with one stable case ID and assertions over behavior visible to a caller."@en ;
     skos:prefLabel "Shared case"@en .
 
+<https://moonrockz.github.io/moon-lander#shutdown-budget> a skos:Concept ;
+    skos:definition "One interval allowed for all work to drain and all shutdown hooks to finish after the first stop cause."@en ;
+    skos:prefLabel "Shutdown budget"@en .
+
 <https://moonrockz.github.io/moon-lander#topic> a skos:Concept ;
     skos:definition "A typed destination that publishes one event to one or more registered handlers."@en ;
     skos:prefLabel "Topic"@en .

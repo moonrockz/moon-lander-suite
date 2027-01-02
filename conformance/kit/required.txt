@@ -62,6 +62,10 @@
 @case.services.scopes
 @case.services.substitute
 @case.services.workers
+@case.supervision.budget
+@case.supervision.cancel
+@case.supervision.complete
+@case.supervision.failure
 @case.time-limits.abbreviation
 @case.time-limits.case
 @case.time-limits.compound

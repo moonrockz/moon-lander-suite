@@ -106,6 +106,25 @@ parallel execution independently of other bindings. A claim of parallel
 execution needs target evidence of work on multiple threads in addition
 to the logical worker example.
 
+## ML-4e — Supervise work
+
+A supervisor admits a command and its workers only after readiness. A
+worker can finish independently. Command completion, an explicit stop,
+caller cancellation or a failure of either kind of work starts shutdown.
+Treat caller cancellation as a stop request. Signal active work to stop
+cooperatively and skip work that has yet to enter. Join every admitted task
+including its cleanup before announcing Stopping. Keep the first observed
+cause and identify each failure by command, worker or shutdown phase.
+A worker failure triggers shutdown even while the command is blocked.
+
+Start one shutdown budget when the driver observes the first stop cause.
+It covers draining work, all shutdown passes and the final event. Time
+spent doing ordinary work before the stop does not consume it. Signal
+expiry to cancellation-aware cleanup, record exhaustion once as a failure
+and attempt all remaining eligible hooks. Preserve earlier failures and
+the first cause. Always join work before returning, even if uncooperative
+code delays return beyond the deadline.
+
 ## Runtime capabilities
 
 A driver that supports signals records the signal separately. Interrupt
