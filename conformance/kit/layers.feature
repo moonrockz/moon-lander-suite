@@ -5,9 +5,12 @@ Feature: Resolve application-defined configuration layers
   Scenario: Later layers override individual settings in caller order
     Given a system document with mode "safe" and targets "one,two"
     And a decoded project document with mode "fast" and targets "three"
-    When APP_MODE selects "debug" and a final command line selects mode "check"
+    And APP_MODE selects "debug" and the command line selects mode "check"
+    When I merge the system, project, environment and command line in that order
     Then mode is "check" from the command line
     And targets contains only "three" from the project
+    When I merge the same inputs in the order system, environment, command line, project
+    Then mode is "fast" from the project
 
   @case.layers.keys @ml1d
   Scenario: An extension can enumerate literal keys and trace leaves
