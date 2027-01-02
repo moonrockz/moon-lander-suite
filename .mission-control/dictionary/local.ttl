@@ -68,6 +68,10 @@
     skos:definition "A typed destination for one request and its reply, bound to one handler before dispatch."@en ;
     skos:prefLabel "Sender"@en .
 
+<https://moonrockz.github.io/moon-lander#service-lifetime> a skos:Concept ;
+    skos:definition "The interval during which an acquired dependency is available to its owner and the work that owner admits."@en ;
+    skos:prefLabel "Service lifetime"@en .
+
 <https://moonrockz.github.io/moon-lander#shared-case> a skos:Concept ;
     skos:definition "A portable example with one stable case ID and assertions over behavior visible to a caller."@en ;
     skos:prefLabel "Shared case"@en .
